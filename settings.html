@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://p.trellocdn.com/power-up.min.js"></script>
+</head>
+<body>
+  <p class="muted" id="state"></p>
+  <label for="key">Social media studio API key</label>
+  <input id="key" type="password" autocomplete="off" placeholder="sk_live_..." />
+  <p class="muted">Create one in <a href="https://app.so-me.studio/settings/api" target="_blank" rel="noopener">Social media studio</a> under Settings &gt; API (plans with API access). It is kept in this browser's Trello storage for you only.</p>
+  <button id="save">Save</button>
+  <button id="remove" class="secondary" hidden>Disconnect</button>
+  <div id="status"></div>
+  <script src="./js/core.js"></script>
+  <script src="./js/settings.js"></script>
+</body>
+</html>

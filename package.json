@@ -1,0 +1,7 @@
+{
+  "name": "social-media-studio-trello-powerup",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": { "test": "node --test test/core.test.js" },
+  "license": "MIT"
+}

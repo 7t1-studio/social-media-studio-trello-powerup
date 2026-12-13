@@ -1,0 +1,16 @@
+body { font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #172b4d; margin: 0; padding: 12px; }
+label { display: block; font-weight: 600; margin: 10px 0 4px; }
+input[type=password], input[type=datetime-local], select, textarea {
+  width: 100%; box-sizing: border-box; font: inherit; padding: 7px 8px; border: 2px solid #dfe1e6; border-radius: 3px; background: #fafbfc; }
+textarea { min-height: 150px; resize: vertical; }
+button { font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 3px; cursor: pointer; background: #111111; color: #fff; margin-top: 12px; }
+button:disabled { opacity: .5; cursor: default; }
+button.secondary { background: #ebecf0; color: #172b4d; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.when { display: flex; gap: 16px; }
+.when label { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; margin: 0; }
+.muted { color: #5e6c84; font-size: 12px; }
+.error { color: #ae2a19; }
+.ok { color: #216e4e; }
+#status { margin-top: 10px; white-space: pre-wrap; }
+a { color: #0c66e4; }
