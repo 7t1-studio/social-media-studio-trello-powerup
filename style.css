@@ -14,3 +14,6 @@ button.secondary { background: #ebecf0; color: #172b4d; }
 .ok { color: #216e4e; }
 #status { margin-top: 10px; white-space: pre-wrap; }
 a { color: #0c66e4; }
+.page { max-width: 720px; margin: 24px auto; }
+.intro { margin: 0 0 6px; }
+button + button { margin-left: 6px; }

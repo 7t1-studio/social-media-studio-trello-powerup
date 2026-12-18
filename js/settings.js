@@ -3,17 +3,34 @@ var t = TrelloPowerUp.iframe();
 var $ = function (id) {
   return document.getElementById(id);
 };
+// Opened as a modal on enable, as a popup from the settings and authorize prompts.
+var inModal = !!t.arg('modal');
 
 function say(text, kind) {
   $('status').textContent = text || '';
   $('status').className = kind || '';
 }
 
-t.loadSecret(SMS.SECRET).then(function (key) {
-  $('state').textContent = key ? 'Connected. Paste a new key to replace it.' : 'Not connected yet.';
-  $('remove').hidden = !key;
-  t.sizeTo('body');
-});
+function fit() {
+  if (!inModal) Promise.resolve(t.sizeTo('body')).catch(function () {});
+}
+
+function close() {
+  return inModal ? t.closeModal() : t.closePopup();
+}
+
+if (inModal) $('later').hidden = false;
+fit();
+
+t.loadSecret(SMS.SECRET)
+  .catch(function () {
+    return null;
+  })
+  .then(function (key) {
+    $('state').textContent = key ? 'Connected. Paste a new key to replace it.' : 'Not connected yet.';
+    $('remove').hidden = !key;
+    fit();
+  });
 
 $('save').addEventListener('click', function () {
   var key = $('key').value.trim();
@@ -25,22 +42,20 @@ $('save').addEventListener('click', function () {
       return t.storeSecret(SMS.SECRET, key);
     })
     .then(function () {
-      say('Connected.', 'ok');
-      setTimeout(function () {
-        t.closePopup();
-      }, 700);
+      say('Connected. Open a card and click Share to social.', 'ok');
+      setTimeout(close, 1200);
     })
     .catch(function (error) {
       say(error.message, 'error');
     })
     .then(function () {
       $('save').disabled = false;
-      t.sizeTo('body');
+      fit();
     });
 });
 
 $('remove').addEventListener('click', function () {
-  t.clearSecret(SMS.SECRET).then(function () {
-    t.closePopup();
-  });
+  t.clearSecret(SMS.SECRET).then(close);
 });
+
+$('later').addEventListener('click', close);

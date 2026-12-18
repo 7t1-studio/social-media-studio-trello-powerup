@@ -1,17 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>Connect Social media studio</title>
   <link rel="stylesheet" href="./style.css" />
   <script src="https://p.trellocdn.com/power-up.min.js"></script>
 </head>
 <body>
-  <p class="muted" id="state"></p>
+  <p class="intro">Share Trello cards to X, LinkedIn, Facebook, Threads, Bluesky, Mastodon and more with <a href="https://so-me.studio" target="_blank" rel="noopener">Social media studio</a>.</p>
+  <p class="muted" id="state">Checking...</p>
   <label for="key">Social media studio API key</label>
   <input id="key" type="password" autocomplete="off" placeholder="sk_live_..." />
-  <p class="muted">Create one in <a href="https://app.so-me.studio/settings/api" target="_blank" rel="noopener">Social media studio</a> under Settings &gt; API (plans with API access). It is kept in this browser's Trello storage for you only.</p>
-  <button id="save">Save</button>
+  <p class="muted">Create one in <a href="https://app.so-me.studio/settings/api" target="_blank" rel="noopener">Social media studio</a> under Settings &gt; API (plans with API access). It is kept in Trello's secret storage, for you only.</p>
+  <button id="save">Connect</button>
   <button id="remove" class="secondary" hidden>Disconnect</button>
+  <button id="later" class="secondary" hidden>Later</button>
   <div id="status"></div>
   <script src="./js/core.js"></script>
   <script src="./js/settings.js"></script>

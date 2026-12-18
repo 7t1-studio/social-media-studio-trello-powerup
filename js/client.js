@@ -11,6 +11,28 @@ function openShare(t) {
   });
 }
 
+// The connect form. A popup needs the click that opened it; on enable there is
+// none, so that one is a modal (settings.js closes whichever it is in).
+function openConnect(t, asModal) {
+  if (asModal) {
+    return t.modal({
+      url: './settings.html',
+      title: 'Connect Social media studio',
+      height: 320,
+      args: { modal: true },
+      accentColor: '#111111',
+    });
+  }
+  return t.popup({ title: 'Social media studio', url: './settings.html', height: 260 });
+}
+
+function storedKey(t) {
+  // Never let a storage error leave Trello waiting on us.
+  return t.loadSecret(SMS.SECRET).catch(function () {
+    return null;
+  });
+}
+
 TrelloPowerUp.initialize(
   {
     'card-buttons': function () {
@@ -31,16 +53,21 @@ TrelloPowerUp.initialize(
       });
     },
     'show-settings': function (t) {
-      return t.popup({ title: 'Social media studio', url: './settings.html', height: 220 });
+      return openConnect(t, false);
     },
     'authorization-status': function (t) {
-      return t.loadSecret(SMS.SECRET).then(function (key) {
+      return storedKey(t).then(function (key) {
         return { authorized: !!key };
       });
     },
     'show-authorization': function (t) {
-      return t.popup({ title: 'Connect Social media studio', url: './settings.html', height: 220 });
+      return openConnect(t, false);
+    },
+    'on-enable': function (t) {
+      return storedKey(t).then(function (key) {
+        return key ? null : openConnect(t, true);
+      });
     },
   },
-  { appName: 'Social media studio', appAuthor: 'Seventy One Studio', helpfulStacks: false, icon: ICON }
+  { appName: 'Social media studio', appAuthor: 'Seventy One Studio', helpfulStacks: false }
 );
